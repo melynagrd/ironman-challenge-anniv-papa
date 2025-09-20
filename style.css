@@ -1,0 +1,377 @@
+/* GENERAL */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #333;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  padding: 120px 20px 20px
+}
+
+.page.active {
+  display: block;
+}
+
+/* INTRO */
+#intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* centre verticalement */
+  align-items: center;      /* centre horizontalement */
+  font-size: 25px;
+  font-family: Arial, sans-serif;
+  color: #333;
+  margin-top: 50px;
+  padding-top: 20px !important;
+}
+
+#intro h1 {
+  font-size: 32px; 
+  font-weight: 700;
+  margin: 0;          /* enlève la marge par défaut */
+  text-align: center; /* centre le texte */
+  color: #f69c26;
+  margin-bottom: 20px;
+}
+
+#intro p {
+  font-size: 18px; 
+  font-weight: 600;
+  margin: 0;          /* enlève la marge par défaut */
+  text-align: center; /* centre le texte */
+  color: #00798f;
+  margin-bottom: 20px;
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.img-intro {
+  width: 600px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+#btn-intro { 
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background-color: #ffffff;
+  border: 1.5px solid #00798f;
+  border-radius: 2rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: #00798f;
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
+}
+
+#btn-intro:hover { 
+  background-color: #00798f;
+  color: #ffffff;
+}
+
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 5px;
+  text-align: center;
+  display: none;
+}
+
+.navbar-logo {
+  height: 60px;
+}
+
+/* CHARACTERS */
+
+#choose h1 {
+  font-size: 32px; 
+  font-weight: 700;
+  margin: 0;          /* enlève la marge par défaut */
+  text-align: center; /* centre le texte */
+  color: #f69c26;
+  margin-bottom: 20px;
+}
+
+#choose p {
+  font-size: 18px; 
+  font-weight: 600;
+  margin: 0;          /* enlève la marge par défaut */
+  text-align: center; /* centre le texte */
+  color: #00798f;
+  margin-bottom: 20px;
+}
+
+.characters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.character {
+  width: 240px;
+}
+
+.character img {
+  width: 240px;        /* Largeur fixe */
+  height: 320px;       /* Hauteur fixe */
+  object-fit: cover;   /* 💡 Recadre l’image sans la déformer */
+  border-radius: 8px;
+  transition: transform 0.2s, filter 0.3s;
+  filter: grayscale(100%);
+  margin-bottom: 10px;
+}
+
+.character.active img {
+  filter: none;
+  cursor: pointer; /* curseur main uniquement sur l'image active */
+}
+
+.character.active img:hover {
+  transform: scale(1.05);
+}
+
+.character.completed img {
+  filter: none;
+  border: 3px solid #00bf63;
+}
+
+.character p {
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+/* QUIZ */
+.quiz-content {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 20px 20px 60px 20px;
+}
+
+.quiz-left img {
+  width: 240px;        /* Largeur fixe */
+  height: 320px;       /* Hauteur fixe */
+  object-fit: cover;   /* 💡 Recadre l’image sans la déformer */
+  border-radius: 10px;
+}
+
+.quiz-right {
+  text-align: left;
+  max-width: 300px;
+}
+
+#quiz-nom {
+  font-size: 32px;
+  font-weight: 700;
+  color: #f69c26;
+  margin: 0 0 40px 0;
+  text-align: left;   /* texte aligné à gauche dans le bloc quiz */
+}
+
+/* Labels (Surnom = / Citation = / Objectif =) */
+#quiz .label {
+  font-size: 18px; 
+  font-weight: 600;        /* même que #choose p */
+  color: #00798f;
+  margin: 0;
+  text-align: left;
+  display: inline;
+}
+
+/* Valeurs (perso.surnom / perso.citation / perso.objectif) */
+#quiz .value {
+  font-size: 18px; 
+  font-weight: 400;        /* plus léger que label */
+  color: #00798f;
+  margin: 0;
+  text-align: left;
+  display: inline;
+}
+
+#quiz-surnom,
+#quiz-citation,
+#quiz-objectif {
+  margin-bottom: 30px; /* espace entre chaque ligne */
+}
+
+#quiz .quiz-question h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #f69c26;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+#quiz-question-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #00798f;
+  margin: 0 auto 30px auto;   /* centre le texte horizontalement */
+  text-align: center;
+  max-width: 800px;           /* limite la largeur pour retour à la ligne automatique */
+  line-height: 25px;
+  word-wrap: break-word;       /* casse les mots si nécessaire */
+  white-space: normal;         /* permet le retour à la ligne naturel */
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px auto;
+  max-width: 500px;
+}
+
+.answers div {
+  border: 1px solid #01b0aa;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #01b0aa;       /* texte bleu */
+  transition: background 0.3s, color 0.3s;
+}
+
+.answers div:hover {
+  background-color: #01b0aa; 
+  color: #ffffff;        /* texte blanc au hover */
+}
+
+.answers div.selected {
+  background-color: #01b0aa;
+  color: #ffffff;        /* texte blanc au hover */
+}
+
+#quiz-validate {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background-color: #ffffff;
+  border: 1.5px solid #f69c26;
+  border-radius: 2rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f69c26;
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#quiz-validate:hover {
+  background-color: #f69c26;
+  color: #ffffff;
+}
+
+.feedback {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.feedback.error {
+  color: red;
+}
+
+/* FINAL */
+#final {
+  margin-top: 100px;
+}
+
+#final h1 {
+  font-size: 32px; 
+  font-weight: 700;
+  margin: 0;          /* enlève la marge par défaut */
+  text-align: center; /* centre le texte */
+  color: #f69c26;
+  margin-bottom: 70px;
+}
+
+#final p {
+  font-size: 18px; 
+  font-weight: 600;
+  margin: 0;          /* enlève la marge par défaut */
+  text-align: center; /* centre le texte */
+  color: #00798f;
+  margin-bottom: 20px;
+}
+
+
+/* ------------------ */
+/* RESPONSIVE TABLETTE ET MOBILE */
+/* ------------------ */
+
+
+@media screen and (max-width: 1024px) {
+  /* Intro */
+  #intro h1 { font-size: 24px; }
+  #intro p { font-size: 16px; }
+  .img-intro { width: 80%; }
+  #intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* centre verticalement */
+  align-items: center;      /* centre horizontalement */
+  margin-top: 150px;
+}
+
+  .navbar {
+    z-index: 1000;      /* au-dessus de tout */
+  }
+
+  /* Choix des personnages */
+  .characters { 
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* espace entre les photos */
+  }
+  .character { 
+    flex: 1 1 45%;   /* deux par ligne */
+    max-width: 160px; /* pour éviter que ça déborde */
+    text-align: center;
+  }
+  .character img { 
+    width: 160px; 
+    height: 220px; 
+    border-radius: 8px;
+    position: relative;
+    z-index: 0;
+    }
+  #choose {
+    padding-top: 120px;   /* réduit l’espace sous la navbar */
+  }
+  #choose h1 { font-size: 24px; }
+  #choose p { font-size: 16px; }
+
+
+  /* Quiz */
+  .quiz-content { flex-direction: column; gap: 20px; align-items: center; margin: 10px 10px 30px 10px; }
+  .quiz-left img { width: 240px; height: 280px; }
+  .quiz-right { text-align: center; }
+  #quiz-nom { font-size: 24px; text-align: center; margin-bottom: 30px; }
+  #quiz-surnom, #quiz-citation, #quiz-objectif { margin-bottom: 20px; } /* espace entre chaque ligne */
+  #quiz .label, #quiz .value { font-size: 16px; text-align: center; }
+  #quiz-question-text { font-size: 15px; text-align: center; }
+  #quiz .quiz-question h2 { font-size: 24px; text-align: center; }
+
+
+  /* Page finale */
+  #final h1 { font-size: 28px; }
+  #final p { font-size: 16px; }
+  #final {
+    margin-top: 40px;
+  }
+}

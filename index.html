@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ironman Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- INTRO -->
+  <section id="intro" class="page active">
+    <div class="intro-content">
+      <h1>Prêt à revivre ton Ironman ?</h1>
+      <p> Aide ton personnage à se rendre jusqu'à la ligne d'arrivée en 16h maximum...</p>
+      <img src="assets/img/intro.JPG" alt="Logo Ironman Sables d'Olonne 2025" class="img-intro">
+      <button id="btn-intro">GO !</button>
+    </div>
+  </section>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <img src="assets/img/logo-ironman.jpg" alt="Logo" class="navbar-logo">
+  </nav>
+
+  <!-- CHOIX PERSONNAGE -->
+  <section id="choose" class="page">
+    <h1>Choisis ton personnage</h1>
+    <p>Relève le défi de chaque personnage pour devenir finisher de l’Ironman !</p>
+    <div class="characters">
+      <!-- Personnages (remplis/lockés via JS) -->
+    </div>
+  </section>
+
+  <!-- TEMPLATE QUIZ (réutilisé pour chaque perso) -->
+  <section id="quiz" class="page">
+    <div class="quiz-content">
+      <div class="quiz-left">
+        <img id="quiz-photo" src="" alt="Personnage">
+      </div>
+      <div class="quiz-right">
+        <h2 id="quiz-nom"></h2>
+        <p id="quiz-surnom"></p>
+        <p id="quiz-citation"></p>
+        <p id="quiz-objectif"></p>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <h2>Ton défi</h2>
+      <p id="quiz-question-text"></p>
+      <div id="quiz-answers" class="answers"></div>
+      <button id="quiz-validate">Valider</button>
+      <p id="quiz-feedback" class="feedback"></p>
+    </div>
+  </section>
+
+  <!-- PAGE FINALE -->
+  <section id="final" class="page">
+    <h1>Pascal, you are an IRONMAN !!! 📣 📣 📣</h1>
+    <p>Félicitations pour votre course ! 🏅
+        <br> Vous avez terminé en 15:55:56 🏊 🚴 🏃🏻
+        <br>  
+        <br> Grâce à cet exploit, vous remportez un cadeau digne de ce nom... 🎁
+        <br> Un cadeau qui vous permettra de garder un souvenir de cette expérience inoubliable ! ✨
+        <br>
+        <br> Encore bravo ! 🏅
+        <br>
+        <br> Vos plus grands fans ❤️
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
