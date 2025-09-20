@@ -6,7 +6,7 @@ const personnages = [
     surnom: "Pascal Girod",
     citation: "« Pour mes 50 ans, j’ai décidé de m’inscrire à un Ironman » (Pascal Girod, quelques mois auparavant)",
     objectif: "Finir un Ironman sans jamais réaliser les distances réelles pendant les entraînements",
-    photo: "assets/img/touriste.JPG",
+    photo: "assets/img/touriste.jpg",
     question: "Pourquoi Pascal s'est-il inscrit à un Ironman ?",
     reponses: ["Pour se lancer un challenge", "Parce que sur Insta / Facebook, ça n'a pas l'air si difficile", "Pour porter des cuissards de vélo", "Parce que y'avait plus de place pour l'UTMB"],
     bonne: 0
